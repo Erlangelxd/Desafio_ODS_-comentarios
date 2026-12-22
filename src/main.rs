@@ -18,7 +18,6 @@ use std::{env, str::FromStr, time::Duration};
 use tower_http::{
     compression::CompressionLayer,
     cors::{AllowOrigin, CorsLayer},
-    services::ServeDir,
     trace::TraceLayer,
 };
 use tracing_subscriber::EnvFilter;
@@ -164,9 +163,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = Router::new()
         .route("/", get(home))
         .route("/health", get(health))
+        .route("/assets/styles.css", get(hoja_estilos))
+        .route("/assets/app.js", get(script_formulario))
+        .route("/img/logo.jpg", get(logo))
+        .route("/img/foto_grupal.jpg", get(foto_grupal))
         .nest("/api", api)
-        .nest_service("/assets", ServeDir::new("public/assets"))
-        .nest_service("/img", ServeDir::new("public/img"))
         .with_state(state)
         .layer(CompressionLayer::new())
         .layer(TraceLayer::new_for_http());
@@ -185,6 +186,34 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 async fn health() -> impl IntoResponse {
     (StatusCode::OK, "ok")
+}
+
+async fn hoja_estilos() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+        include_str!("../public/assets/styles.css"),
+    )
+}
+
+async fn script_formulario() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+        include_str!("../public/assets/app.js"),
+    )
+}
+
+async fn logo() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "image/jpeg")],
+        include_bytes!("../public/img/logo.jpg").to_vec(),
+    )
+}
+
+async fn foto_grupal() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "image/jpeg")],
+        include_bytes!("../public/img/foto_grupal.jpg").to_vec(),
+    )
 }
 
 async fn home(State(state): State<AppState>) -> Html<String> {
