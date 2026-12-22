@@ -2,6 +2,8 @@
 
 Aplicación web y API en Rust con Axum, PostgreSQL mediante SQLx y una interfaz HTML/CSS/JavaScript servida por el mismo contenedor.
 
+El backend fija Rust 1.94.0 en `rust-toolchain.toml`, requerido por SQLx 0.9.1. Vercel debe usar ese toolchain al compilar; en local, Rustup lo instala automáticamente si aún no está disponible.
+
 ## Carpetas y archivos
 
 - src/main.rs: servidor HTTP, configuración, validaciones y rutas.
