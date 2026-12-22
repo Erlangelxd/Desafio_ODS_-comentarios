@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: desafio-ods-comentarios
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: COMMENTS_ENABLED
+        value: "true"

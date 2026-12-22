@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ad1646">
+    <meta name="description" content="Comparte una idea con Desafío ODS El Alto. Tu voz también puede impulsar el cambio.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+    <title>Deja tu comentario · Desafío ODS El Alto</title>
+    <link rel="icon" href="/img/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <div class="fondo" aria-hidden="true">
+      <span class="orbe orbe--uno"></span>
+      <span class="orbe orbe--dos"></span>
+    </div>
+    <header class="cabecera contenedor">
+      <a class="marca" href="/" aria-label="Desafío ODS El Alto, página principal">
+        <img src="/img/logo.jpg" alt="" width="48" height="51">
+        <span class="marca__texto"><strong>Desafío ODS</strong><small>El Alto · Bolivia</small></span>
+      </a>
+      <span class="marca-evento"><span class="marca-evento__punto"></span> Una comunidad que escucha</span>
+    </header>
+    <main class="contenedor principal" id="contenido" data-comments-enabled="{{COMMENTS_ENABLED}}">
+      <section class="panel" aria-labelledby="titulo"> 
+        <div class="panel__visual">
+          <img src="/img/foto_grupal.jpg" alt="Jóvenes de Desafío ODS El Alto reunidos en comunidad" fetchpriority="high">
+          <span class="panel__visual-sello">Juventud<br>en acción</span>
+        </div>
+        <div class="panel__contenido">
+          <p class="sobrelinea"><span class="sobrelinea__linea"></span> Tu voz tiene un lugar</p>
+          <h1 id="titulo">Comparte una idea.<br><em>Inspira el cambio.</em></h1>
+          <p class="introduccion">Este espacio es para escucharnos. Déjanos un comentario, una reflexión o una propuesta que ayude a construir una comunidad más sostenible y solidaria.</p>
+          {{COMMENTS_STATUS}}
+          <form id="formulario-comentario" class="formulario" novalidate>
+            <fieldset id="campos-formulario"{{FORM_DISABLED}}>
+              <div class="campo">
+                <div class="campo__encabezado"><label for="author_name">Tu nombre</label><span class="campo__opcional">Nombre público</span></div>
+                <input id="author_name" name="author_name" type="text" maxlength="80" autocomplete="name" placeholder="¿Cómo te llamas?" required aria-describedby="ayuda-nombre error-nombre">
+                <small id="ayuda-nombre" class="ayuda">Hasta 80 caracteres.</small>
+                <small id="error-nombre" class="error-campo" hidden></small>
+              </div>
+              <div class="campo">
+                <div class="campo__encabezado"><label for="message">Tu comentario</label><span id="contador-caracteres" class="contador" aria-live="off">0 / 600</span></div>
+                <textarea id="message" name="message" minlength="3" maxlength="600" rows="5" placeholder="Escribe lo que te gustaría compartir..." required aria-describedby="ayuda-comentario error-comentario"></textarea>
+                <small id="ayuda-comentario" class="ayuda">Entre 3 y 600 caracteres. Evita incluir información privada.</small>
+                <small id="error-comentario" class="error-campo" hidden></small>
+              </div>
+              <div class="trampa" aria-hidden="true">
+                <label for="website">Deja este campo vacío</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div id="estado-envio" class="estado-envio" role="status" aria-live="polite" hidden></div>
+              <button id="boton-enviar" class="boton-enviar" type="submit">
+                <span class="boton-enviar__texto">Enviar comentario</span>
+                <svg class="boton-enviar__icono" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </fieldset>
+          </form>
+          <p class="nota-privacidad"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 4 5v4.3c0 4 2.6 6.8 6 8.2 3.4-1.4 6-4.2 6-8.2V5l-6-2.5Zm-2.5 7 1.7 1.7 3.4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Los comentarios enviados podrán ser consultados públicamente.</p>
+        </div>
+      </section>
+      <p class="cierre">Desafío ODS El Alto <span>·</span> Jóvenes con propósito</p>
+    </main>
+    <footer class="pie">
+      <span>Un espacio de diálogo para avanzar juntos.</span>
+      <a href="https://www.instagram.com/desafio.ods" target="_blank" rel="noreferrer">Conoce Desafío ODS <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
